@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Large files
+*.pkl
+IsotFake.csv
+IsotTrue.csv
+Fake.csv
+True.csv
+
+# Jupyter
+.ipynb_checkpoints/
