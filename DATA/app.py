@@ -1,4 +1,5 @@
 from flask import Flask, request, render_template_string
+from scipy.sparse import csr_matrix
 import pickle
 import re
 import nltk
@@ -31,9 +32,12 @@ def clean_text(text):
     return ' '.join(words)
 
 # ── Predict ──────────────────────────────────────────────
+from scipy.sparse import csr_matrix
+
 def predict(text):
     cleaned    = clean_text(text)
     features   = tfidf.transform([cleaned])
+    features   = csr_matrix(features)        # ← only new line
     prediction = model.predict(features)[0]
     proba      = model.predict_proba(features)[0]
     label      = 'FAKE' if prediction == 1 else 'REAL'
